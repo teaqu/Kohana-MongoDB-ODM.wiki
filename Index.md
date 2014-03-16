@@ -1,24 +1,43 @@
-Most of this wiki is taken from Kohana's [ORM](https://github.com/kohana/orm/tree/3.3/master/guide/orm) module as they are very similar.
+# Filters
 
-***
-# ODM
+Filters in ODM work much like they used to when they were part of the Validate class in 3.0.x. However, they have been modified to match the flexible syntax of [Validation] rules in 3.1.x.
 
-Kohana MongoDB ODM is an Object Document Mapping (ODM) module for [Kohana](http://kohanaframework.org/) with a [MongoDB](https://www.mongodb.org/) database that uses the active record pattern and database introspection to determine a model's document information. ODM is integrated tightly with the [Validation] library.
-
-The ODM allows for manipulation and control of data within a database as though it was a PHP object. ODM allows you to pull data from your database, manipulate the data in any way you like, and then save the result back to the database without the use of BSON queries. By creating relationships between models that follow convention over configuration, much of the repetition of writing queries to create, read, update, and delete information from the database can be reduced or entirely removed.
-
-## Getting started
-
-Before we use ODM, we must download enable the module
-
-1. Download or pull ODM into your modules folder.
-2. Enable ODM in your bootstrap.php
+Filters run as soon as the field is set in your model and should be used to format the data before it is inserted into the Database. Filters are defined the same way you define [rules](validation), as an array returned by the `ODM::filters()` method, like the following:
 
 ```php
-Kohana::modules(array(
-	...
-	'odm' => MODPATH.'odm',
-	...
-));
+public function filters()
+{
+	return array(
+		// Field Filters
+		// $field_name => array(mixed $callback[, array $params = array(':value')]),
+		'username' => array(
+			// PHP Function Callback, default implicit param of ':value'
+			array('trim'),
+		),
+		'password' => array(
+			// Callback method with object context and params
+			array(array($this, 'hash_password'), array(':value', Model_User::salt())),
+		),
+		'created_on' => array(
+			// Callback static method with params
+			array('Format::date', array(':value', 'Y-m-d H:i:s')),
+		),
+		'other_field' => array(
+			// Callback static method with implicit param of ':value'
+			array('MyClass::static_method'),
+			// Callback method with object context with implicit param of ':value'
+			array(array($this, 'change_other_field')),
+			// PHP function callback with explicit params
+			array('str_replace', array('luango', 'thomas', ':value'),
+			// Function as the callback (PHP 5.3+)
+			array(function($value) {
+				// Do something to $value and return it.
+				return some_function($value);
+			}),
+		),
+
+	);
+}
 ```
-You can now create your [models](models) and [use ODM](using).
+
+[!!] When defining filters, you may use the parameters `:value`, `:field`, and `:model` to refer to the field value, field name, and the model instance respectively.
