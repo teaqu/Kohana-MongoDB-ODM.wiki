@@ -7,8 +7,7 @@ public function filters()
 {
 	return array(
 		// Field Filters
-		// $field_name => array(mixed $callback[, array $params = 
-		// array(':value')]),
+		// $field_name => array(mixed $callback[, array $params = array(':value')]),
 		'username' => array(
 			// PHP Function Callback, default implicit param of ':value'
 			array('trim'),
@@ -25,7 +24,7 @@ public function filters()
 		'other_field' => array(
 			// Callback static method with implicit param of ':value'
 			array('MyClass::static_method'),
-			// Callback method with object context
+			// Callback method with object context with implicit param of ':value'
 			array(array($this, 'change_other_field')),
 			// PHP function callback with explicit params
 			array('str_replace', array('luango', 'thomas', ':value'),
