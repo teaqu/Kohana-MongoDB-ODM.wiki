@@ -1,4 +1,4 @@
-Most of this wiki is taken from Kohana's [ORM](https://github.com/kohana/orm/tree/3.3/master/guide/orm) module as they are very similar.
+Most of this wiki is taken from Kohana's [ORM](https://github.com/kohana/orm/tree/3.3/master/guide/orm) module as the modules are very similar.
 
 ***
 Kohana MongoDB ODM is an Object Document Mapping (ODM) module for [Kohana](http://kohanaframework.org/) with a [MongoDB](https://www.mongodb.org/) database that uses the active record pattern and database introspection to determine a model's document information. ODM is integrated tightly with the [Validation] library.
