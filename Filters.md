@@ -8,7 +8,7 @@ public function filters()
 	return array(
 		// Field Filters
 		// $field_name => array(mixed $callback[, array $params = 
-		   array(':value')]),
+		// array(':value')]),
 		'username' => array(
 			// PHP Function Callback, default implicit param of ':value'
 			array('trim'),
