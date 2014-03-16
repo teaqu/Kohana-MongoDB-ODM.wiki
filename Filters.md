@@ -14,7 +14,8 @@ public function filters()
 		),
 		'password' => array(
 			// Callback method with object context and params
-			array(array($this, 'hash_password'), array(':value', Model_User::salt())),
+			array(array($this, 'hash_password'), 
+			array(':value', Model_User::salt())),
 		),
 		'created_on' => array(
 			// Callback static method with params
@@ -23,7 +24,7 @@ public function filters()
 		'other_field' => array(
 			// Callback static method with implicit param of ':value'
 			array('MyClass::static_method'),
-			// Callback method with object context with implicit param of ':value'
+			// Callback method with object context
 			array(array($this, 'change_other_field')),
 			// PHP function callback with explicit params
 			array('str_replace', array('luango', 'thomas', ':value'),
