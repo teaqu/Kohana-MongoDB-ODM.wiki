@@ -14,7 +14,7 @@ If you wish to change the database table that a model uses, just override the `$
 ```
 ## Creating the schema
 
-Every model must have a schema. This tells ODM the data type for every field in the document and allows it to enforce those types. This is necessary as [MongoDB is vulnerable to NoSQL injection](https://www.idontplaydarts.com/2010/07/mongodb-is-vulnerable-to-sql-injection-in-php-at-least/)
+Every model must have a schema. This tells ODM the data type for every field in the document and allows it to enforce those types. This is necessary as [MongoDB is vulnerable to NoSQL injection](https://www.idontplaydarts.com/2010/07/mongodb-is-vulnerable-to-sql-injection-in-php-at-least/).
 
 Here is an example:
 
@@ -32,6 +32,6 @@ protected $_schema = array(
 );
 ```
 
-The types are 'id', string, int, bool and date.
+The types are id, string, int, bool and date.
 
 '_keys' can be used to enforce the default type of an array, though you can specify the data type for each element if you want.
