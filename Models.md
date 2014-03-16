@@ -10,7 +10,7 @@ class Model_Member extends ODM {
 
 If you wish to change the database table that a model uses, just override the `$_table_name` variable like this:
 ```php
-	protected $_collection_name = 'strange_collectionname';
+protected $_collection_name = 'strange_collectionname';
 ```
 ## Creating the schema
 
