@@ -19,4 +19,4 @@ Kohana::modules(array(
 	...
 ));
 ```
-You can now create your [models](models) and [use ODM](using).
+You can now create your [models](models) and [use ODM](Basic-Usage).
