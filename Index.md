@@ -14,10 +14,11 @@ Before we use ODM, we must download enable the module
 1. Download or pull ODM into your modules folder.
 2. Enable ODM in your bootstrap.php
 
-	Kohana::modules(array(
-		...
-		'odm' => MODPATH.'odm',
-		...
-	));
-
+```php
+Kohana::modules(array(
+	...
+	'odm' => MODPATH.'odm',
+	...
+));
+```
 You can now create your [models](models) and [use ODM](using).
