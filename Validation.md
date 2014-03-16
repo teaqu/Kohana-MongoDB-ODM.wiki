@@ -37,19 +37,19 @@ ODM will automatically bind the following values with `Validation::bind()`:
 
 All models automatically validate their own data when `ODM::save()`, `ODM::update()`, or `ODM::insert()` is called. Because of this, you should always expect these methods to throw an [ODM_Validation_Exception] when the model's data is invalid.
 ```php
-	public function action_create()
+public function action_create()
+{
+	try
 	{
-		try
-		{
-			$user = ODM::factory('User');
-			$user->username = 'invalid username';
-			$user->save();
-		}
-		catch (ODM_Validation_Exception $e)
-		{
-			$errors = $e->errors();
-		}
+		$user = ODM::factory('User');
+		$user->username = 'invalid username';
+		$user->save();
 	}
+	catch (ODM_Validation_Exception $e)
+	{
+		$errors = $e->errors();
+	}
+}
 ````
 ## Handling Validation Exceptions
 
@@ -78,36 +78,36 @@ return array(
 
 Certain forms contain information that should not be validated by the model, but by the controller. information such as a [CSRF](http://en.wikipedia.org/wiki/Cross-site_request_forgery) token, password verification, or a [CAPTCHA](http://en.wikipedia.org/wiki/CAPTCHA) should never be validated by a model. However, validating information in multiple places and combining the errors to provide the user with a good experience is often quite tedius. For this reason, the [ODM_Validation_Exception] is built to handle multiple Validation objects and namespaces the array of errors automatically for you. `ODM::save()`, `ODM::update()`, and `ODM::create()` all take an optional first parameter which is a [Validation] object to validate along with the model.
 ```php
-	public function action_create()
+public function action_create()
+{
+	try
 	{
-		try
-		{
-			$user = Model_User::factory();
-			$user->username = $_POST['username'];
-			$user->password = $_POST['password'];
+		$user = Model_User::factory();
+		$user->username = $_POST['username'];
+		$user->password = $_POST['password'];
 
-			$extra_rules = Validation::factory($_POST)
-				->rule('password_confirm', 'matches', array(
-					':validation', ':field', 'password'
-				));
+		$extra_rules = Validation::factory($_POST)
+			->rule('password_confirm', 'matches', array(
+				':validation', ':field', 'password'
+			));
 
-			// Pass the extra rules to be validated with the model
-			$user->save($extra_rules);
-		}
-		catch (ODM_Validation_Exception $e)
-		{
-			$errors = $e->errors('models');
-		}
+		// Pass the extra rules to be validated with the model
+		$user->save($extra_rules);
 	}
+	catch (ODM_Validation_Exception $e)
+	{
+		$errors = $e->errors('models');
+	}
+}
 ````
 Because the validation object was passed as a parameter to the model, any errors found in that check will be namespaced into a sub-array called `_external`. The array of errors would look something like this:
 ```php
-	array(
-		'username'  => 'This field cannot be empty.',
-		'_external' => array(
-			'password_confirm' => 'The values you entered in the password fields did not match.',
-		),
-	);
+array(
+	'username'  => 'This field cannot be empty.',
+	'_external' => array(
+		'password_confirm' => 'The values you entered in the password fields did not match.',
+	),
+);
 ````
 This ensures that errors from multiple validation objects and models will never overwrite each other.
 
