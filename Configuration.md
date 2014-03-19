@@ -1,4 +1,4 @@
-The default config file is located in `MODPATH/odm/config/database.php`.  You should copy this file to `APPPATH/config/database.php` and make changes there, in keeping with the [cascading filesystem](../kohana/files).
+The default config file is located in `MODPATH/odm/config/database.php`.  You should copy this file to `APPPATH/config/database.php` and make changes there, in keeping with the [cascading filesystem](http://kohanaframework.org/3.0/guide/kohana/files).
 
 Here is an example:
 ```php
