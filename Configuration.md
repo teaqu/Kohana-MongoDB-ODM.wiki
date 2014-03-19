@@ -5,12 +5,9 @@ Here is an example:
 return array
 (
 	'default' => array(
-		'type'       => 'MongoDB',
-		'connection' => array(
-			'database'   => 'site',
-			'username'   => 'username',
-			'password'   => 'password'
-		),
+		'type'     => 'MongoDB',
+		'server'   => 'mongodb://localhost:27017',
+		'database' => 'site'
 	),
 );
 ```
