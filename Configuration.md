@@ -17,7 +17,7 @@ return array
 
 ## Connections and Instances
 
-Each configuration group is referred to as a database instance. Each instance can be accessed by calling [Database::instance].  If you don't provide a parameter, the default instance is used.
+Each configuration group is referred to as a database instance. Each instance can be accessed by calling [ODM_Database::instance].  If you don't provide a parameter, the default instance is used.
 
 ```php
 class Model_User extends ODM
