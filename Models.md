@@ -14,7 +14,7 @@ protected $_collection_name = 'strange_collectionname';
 ```
 ## Creating the schema
 
-Every model must have a schema. This tells ODM the data type for every field in the document and allows it to enforce those types. This is necessary as [MongoDB is vulnerable to NoSQL injection](https://www.idontplaydarts.com/2010/07/mongodb-is-vulnerable-to-sql-injection-in-php-at-least/).
+Every model must have a schema. This tells ODM the data type for every field in the document and allows it to enforce those types. This is necessary as [MongoDB is vulnerable to NoSQL injection](https://www.idontplaydarts.com/2010/07/mongodb-is-vulnerable-to-sql-injection-in-php-at-least/). You can disable this validation by settings $_schema to FALSE.
 
 Here is an example:
 
