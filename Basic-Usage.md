@@ -76,7 +76,7 @@ $user = ODM::factory('User')
 	->where('name', '=', 'bob')
 	->find();
 
-$user->delete();
+$user->remove();
 ```
 	
 ## Mass assignment	
