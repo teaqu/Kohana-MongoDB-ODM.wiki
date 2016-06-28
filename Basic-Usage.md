@@ -34,6 +34,11 @@ $user->save();
 ```
 [ODM::save] checks to see if a value is set for _id. If _id is set, then ODM will execute an `update` otherwise it will execute an `insert`. You can also do $user->update() or $user->insert().
 
+Auto_Increment like a MySql
+```php
+$user->sId('userId');
+```
+
 ## Finding an object
 
 To find an object, use [ODM::find] method
